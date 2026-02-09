@@ -1,0 +1,10 @@
+IMPORTANT:
+To use the Blink Detection (EAR) feature in the Python backend tester, you must download the Dlib Shape Predictor model.
+
+1. Download `shape_predictor_68_face_landmarks.dat.bz2` from:
+   http://dlib.net/files/shape_predictor_68_face_landmarks.dat.bz2
+   
+2. Extract the file.
+3. Place `shape_predictor_68_face_landmarks.dat` in this directory (`backend/`).
+
+Without this file, the testing script will only perform PASSIVE TEXTURE analysis and will ignore blinks.

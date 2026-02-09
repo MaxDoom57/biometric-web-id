@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+web3
+python-multipart
+bcrypt
+cryptography
+requests
+numpy
