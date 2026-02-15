@@ -1,0 +1,150 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║               🚀 BIOMETRIC WEB ID - CONTROL PANEL 🚀                    ║
+║                        Quick Reference Card                              ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  🎯 QUICK START                                                          │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  1. Double-click:  START_CONTROL_PANEL.bat
+  2. Browser opens: http://localhost:3333
+  3. Click button:  "Start All"
+  4. Wait ~15 sec:  All services start
+  5. Open app at:   http://localhost:5173
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  📊 SERVICES                                                             │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  ⛓️  Blockchain  →  Port 8545  →  Hardhat Node
+  ⚙️  Backend     →  Port 8000  →  FastAPI (http://localhost:8000/docs)
+  🖥️  Frontend    →  Port 5173  →  React App (http://localhost:5173)
+  📊 Subgraph    →  Build Only →  The Graph
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  🎮 CONTROLS                                                             │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Header Buttons:
+    ▶️  Start All      →  Start all services in sequence
+    ⏹️  Stop All       →  Stop all running services
+    🔄 Refresh        →  Manually refresh status
+
+  Service Buttons:
+    ▶️  Start          →  Start individual service
+    ⏹️  Stop           →  Stop individual service
+    📜 Deploy         →  Deploy contracts (blockchain only)
+    🗑️  Clear Logs     →  Clear log output
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  📋 STATUS INDICATORS                                                    │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  ● Green Dot   →  Service is RUNNING
+  ○ Gray Dot    →  Service is STOPPED
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  🔧 MANUAL START SEQUENCE                                                │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Step 1:  Start Blockchain
+           Wait for: "Started HTTP and WebSocket JSON-RPC server"
+
+  Step 2:  Deploy Contracts
+           Wait for: "DIDRegistry deployed to: 0x..."
+
+  Step 3:  Start Backend
+           Wait for: "Uvicorn running on http://127.0.0.1:8000"
+
+  Step 4:  Start Frontend
+           Wait for: "Local: http://localhost:5173"
+
+  Step 5:  Access Application
+           Open: http://localhost:5173
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  🆘 TROUBLESHOOTING                                                      │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Problem: Control panel won't start
+  Solution: cd launcher → npm install → npm start
+
+  Problem: Service won't start
+  Solution: Check logs → Verify port is free → Restart service
+
+  Problem: Logs not updating
+  Solution: Refresh browser → Check if service is running
+
+  Problem: Can't access app
+  Solution: Verify frontend is running → Check logs for errors
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  💡 PRO TIPS                                                             │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  ✓ Keep control panel open in separate browser tab
+  ✓ Monitor logs in real-time while developing
+  ✓ Use "Stop All" before closing computer
+  ✓ Clear logs to focus on new output
+  ✓ Check status indicators for quick overview
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  📁 KEY FILES                                                            │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  START_CONTROL_PANEL.bat        →  Launch script
+  CONTROL_PANEL_GUIDE.md         →  User guide
+  CONTROL_PANEL_INSTALLATION.md  →  Complete documentation
+  launcher/README.md             →  Technical details
+  launcher/VISUAL_GUIDE.md       →  Visual reference
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  🎨 FEATURES                                                             │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  ✓ One-click service management
+  ✓ Real-time status monitoring
+  ✓ Live log streaming
+  ✓ Beautiful dark theme UI
+  ✓ Auto-refresh every 2 seconds
+  ✓ Toast notifications
+  ✓ Responsive design
+  ✓ No code modifications
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  🔗 IMPORTANT URLS                                                       │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Control Panel:    http://localhost:3333
+  Backend API:      http://localhost:8000/docs
+  Frontend App:     http://localhost:5173
+  Blockchain RPC:   http://localhost:8545
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  ⌨️ KEYBOARD SHORTCUTS                                                   │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Ctrl + R      →  Refresh browser
+  F5            →  Refresh browser
+  Ctrl + Shift + R  →  Hard refresh (clear cache)
+  F12           →  Open browser dev tools
+
+┌──────────────────────────────────────────────────────────────────────────┐
+│  📞 SUPPORT                                                              │
+└──────────────────────────────────────────────────────────────────────────┘
+
+  Check logs in control panel for error messages
+  Refer to CONTROL_PANEL_GUIDE.md for detailed help
+  See RUN_INSTRUCTIONS.md for manual setup
+  Ensure prerequisites installed (Node.js, Python, MetaMask)
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║  🎉 ENJOY YOUR NEW CONTROL PANEL! 🎉                                    ║
+║                                                                          ║
+║  No more command-line juggling - just click and go! 🚀                  ║
+║                                                                          ║
+╚══════════════════════════════════════════════════════════════════════════╝

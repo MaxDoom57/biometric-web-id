@@ -1,0 +1,112 @@
+type DID @entity {
+  id: ID! # DID string
+  owner: Bytes! # Address
+  registered: Boolean!
+  registeredAt: BigInt!
+  registeredTx: Bytes!
+  
+  # Profile metadata
+  profileCID: String
+  profileBackupCID: String
+  profileSize: BigInt
+  profileVersion: BigInt! # Made non-nullable to avoid AssemblyScript issues
+  profileUpdatedAt: BigInt
+  
+  # Relations
+  consents: [Consent!]! @derivedFrom(field: "user")
+  profileUpdates: [ProfileUpdate!]! @derivedFrom(field: "did")
+  
+  # Aggregates
+  totalConsents: BigInt!
+  activeConsents: BigInt!
+  totalProfileUpdates: BigInt!
+}
+
+type DIDHash @entity {
+  id: ID! # Hash of DID string (Bytes.toHex())
+  did: String! # The actual DID string
+}
+
+type Consent @entity {
+  id: ID! # user-verifier
+  user: DID!
+  verifier: Bytes!
+  verifierName: String
+  
+  # Consent details
+  fields: [String!]!
+  purpose: String!
+  grantedAt: BigInt!
+  expiresAt: BigInt!
+  isActive: Boolean!
+  
+  # Metadata
+  grantedTx: Bytes!
+  revokedAt: BigInt
+  revokedTx: Bytes
+  
+  # Updates
+  updates: [ConsentUpdate!]! @derivedFrom(field: "consent")
+  totalUpdates: BigInt!
+}
+
+type ConsentUpdate @entity {
+  id: ID! # tx-logIndex
+  consent: Consent!
+  
+  # Update details
+  oldFields: [String!]!
+  newFields: [String!]!
+  updatedAt: BigInt!
+  updatedTx: Bytes!
+}
+
+type ProfileUpdate @entity {
+  id: ID! # tx-logIndex
+  did: DID!
+  
+  # Update details
+  primaryCID: String!
+  backupCID: String!
+  size: BigInt!
+  version: BigInt!
+  timestamp: BigInt!
+  
+  # Metadata
+  tx: Bytes!
+  blockNumber: BigInt!
+}
+
+type ActivityLog @entity {
+  id: ID! # tx-logIndex
+  user: Bytes!
+  action: String!
+  timestamp: BigInt!
+  metadata: String
+  tx: Bytes!
+  blockNumber: BigInt!
+}
+
+type GlobalStats @entity {
+  id: ID! # "global"
+  
+  # DID stats
+  totalDIDs: BigInt!
+  totalRegistrations: BigInt!
+  
+  # Consent stats
+  totalConsents: BigInt!
+  activeConsents: BigInt!
+  revokedConsents: BigInt!
+  
+  # Profile stats
+  totalProfiles: BigInt!
+  totalProfileUpdates: BigInt!
+  totalProfileSize: BigInt!
+  
+  # Activity stats
+  totalActivities: BigInt!
+  
+  # Updated
+  lastUpdated: BigInt!
+}

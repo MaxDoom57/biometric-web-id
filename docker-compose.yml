@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: biometric_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    volumes:
+      - ./backend:/app  # Hot reload for dev
+    networks:
+      - biometric_net
+
+  redis:
+    image: redis:alpine
+    container_name: biometric_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - biometric_net
+
+  prometheus:
+    image: prom/prometheus
+    container_name: biometric_prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+    networks:
+      - biometric_net
+
+  grafana:
+    image: grafana/grafana
+    container_name: biometric_grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+    networks:
+      - biometric_net
+
+networks:
+  biometric_net:
+    driver: bridge

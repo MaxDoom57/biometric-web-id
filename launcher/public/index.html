@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biometric Web ID - Control Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">🔐</div>
+                    <div>
+                        <h1 class="title">Biometric Web ID</h1>
+                        <p class="subtitle">Control Panel</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-success" onclick="startAll()">
+                        <span class="btn-icon">▶️</span>
+                        Start All
+                    </button>
+                    <button class="btn btn-danger" onclick="stopAll()">
+                        <span class="btn-icon">⏹️</span>
+                        Stop All
+                    </button>
+                    <button class="btn btn-secondary" onclick="refreshStatus()">
+                        <span class="btn-icon">🔄</span>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <!-- Blockchain Service -->
+            <div class="service-card" id="blockchain-card">
+                <div class="service-header">
+                    <div class="service-info">
+                        <div class="service-icon">⛓️</div>
+                        <div>
+                            <h3 class="service-title">Blockchain</h3>
+                            <p class="service-description">Hardhat Local Node</p>
+                        </div>
+                    </div>
+                    <div class="status-badge" id="blockchain-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Stopped</span>
+                    </div>
+                </div>
+                
+                <div class="service-body">
+                    <div class="service-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Port:</span>
+                            <span class="detail-value">8545</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Network:</span>
+                            <span class="detail-value">localhost</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-actions">
+                        <button class="btn btn-primary btn-block" onclick="startService('blockchain')">
+                            <span class="btn-icon">▶️</span>
+                            Start Node
+                        </button>
+                        <button class="btn btn-secondary btn-block" onclick="deployContracts()">
+                            <span class="btn-icon">📜</span>
+                            Deploy Contracts
+                        </button>
+                        <button class="btn btn-danger btn-block" onclick="stopService('blockchain')">
+                            <span class="btn-icon">⏹️</span>
+                            Stop
+                        </button>
+                    </div>
+                    
+                    <div class="log-section">
+                        <div class="log-header">
+                            <span class="log-title">📋 Logs</span>
+                            <button class="btn-icon-small" onclick="clearLogs('blockchain')" title="Clear logs">🗑️</button>
+                        </div>
+                        <div class="log-output" id="blockchain-logs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend Service -->
+            <div class="service-card" id="backend-card">
+                <div class="service-header">
+                    <div class="service-info">
+                        <div class="service-icon">⚙️</div>
+                        <div>
+                            <h3 class="service-title">Backend</h3>
+                            <p class="service-description">FastAPI Server</p>
+                        </div>
+                    </div>
+                    <div class="status-badge" id="backend-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Stopped</span>
+                    </div>
+                </div>
+                
+                <div class="service-body">
+                    <div class="service-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Port:</span>
+                            <span class="detail-value">8000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">API Docs:</span>
+                            <a href="http://localhost:8000/docs" target="_blank" class="detail-link">Open</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-actions">
+                        <button class="btn btn-primary btn-block" onclick="startService('backend')">
+                            <span class="btn-icon">▶️</span>
+                            Start Server
+                        </button>
+                        <button class="btn btn-danger btn-block" onclick="stopService('backend')">
+                            <span class="btn-icon">⏹️</span>
+                            Stop
+                        </button>
+                    </div>
+                    
+                    <div class="log-section">
+                        <div class="log-header">
+                            <span class="log-title">📋 Logs</span>
+                            <button class="btn-icon-small" onclick="clearLogs('backend')" title="Clear logs">🗑️</button>
+                        </div>
+                        <div class="log-output" id="backend-logs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frontend Service -->
+            <div class="service-card" id="frontend-card">
+                <div class="service-header">
+                    <div class="service-info">
+                        <div class="service-icon">🖥️</div>
+                        <div>
+                            <h3 class="service-title">Frontend</h3>
+                            <p class="service-description">React + Vite</p>
+                        </div>
+                    </div>
+                    <div class="status-badge" id="frontend-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Stopped</span>
+                    </div>
+                </div>
+                
+                <div class="service-body">
+                    <div class="service-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Port:</span>
+                            <span class="detail-value">5173</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">App URL:</span>
+                            <a href="http://localhost:5173" target="_blank" class="detail-link">Open</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-actions">
+                        <button class="btn btn-primary btn-block" onclick="startService('frontend')">
+                            <span class="btn-icon">▶️</span>
+                            Start Dev Server
+                        </button>
+                        <button class="btn btn-danger btn-block" onclick="stopService('frontend')">
+                            <span class="btn-icon">⏹️</span>
+                            Stop
+                        </button>
+                    </div>
+                    
+                    <div class="log-section">
+                        <div class="log-header">
+                            <span class="log-title">📋 Logs</span>
+                            <button class="btn-icon-small" onclick="clearLogs('frontend')" title="Clear logs">🗑️</button>
+                        </div>
+                        <div class="log-output" id="frontend-logs"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subgraph Service -->
+            <div class="service-card" id="subgraph-card">
+                <div class="service-header">
+                    <div class="service-info">
+                        <div class="service-icon">📊</div>
+                        <div>
+                            <h3 class="service-title">Subgraph</h3>
+                            <p class="service-description">The Graph</p>
+                        </div>
+                    </div>
+                    <div class="status-badge" id="subgraph-status">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Stopped</span>
+                    </div>
+                </div>
+                
+                <div class="service-body">
+                    <div class="service-details">
+                        <div class="detail-item">
+                            <span class="detail-label">GraphQL:</span>
+                            <span class="detail-value">8000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Status:</span>
+                            <span class="detail-value">Build Only</span>
+                        </div>
+                    </div>
+                    
+                    <div class="service-actions">
+                        <button class="btn btn-primary btn-block" onclick="startService('subgraph')">
+                            <span class="btn-icon">🔨</span>
+                            Build Subgraph
+                        </button>
+                        <button class="btn btn-danger btn-block" onclick="stopService('subgraph')">
+                            <span class="btn-icon">⏹️</span>
+                            Stop
+                        </button>
+                    </div>
+                    
+                    <div class="log-section">
+                        <div class="log-header">
+                            <span class="log-title">📋 Logs</span>
+                            <button class="btn-icon-small" onclick="clearLogs('subgraph')" title="Clear logs">🗑️</button>
+                        </div>
+                        <div class="log-output" id="subgraph-logs"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Start Guide -->
+        <div class="guide-section">
+            <h2 class="guide-title">🚀 Quick Start Guide</h2>
+            <div class="guide-steps">
+                <div class="guide-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Start Blockchain</h4>
+                        <p>Click "Start Node" on the Blockchain card to start the local Hardhat network</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Deploy Contracts</h4>
+                        <p>Once blockchain is running, click "Deploy Contracts" to deploy smart contracts</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Start Backend</h4>
+                        <p>Click "Start Server" on the Backend card to start the FastAPI server</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Start Frontend</h4>
+                        <p>Click "Start Dev Server" on the Frontend card to launch the React application</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>Access Application</h4>
+                        <p>Open <a href="http://localhost:5173" target="_blank">http://localhost:5173</a> in your browser</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Biometric Web ID Control Panel v1.0 | Made with ❤️</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
